@@ -197,9 +197,7 @@ footer em{font-style:normal;font-weight:600;color:var(--ink)}
 @keyframes pinrun{0%{left:-30px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:-4px;opacity:0}}
 @media (max-width:860px){.skills .sk{grid-template-columns:1fr}.skills .sk:before,.skills .sk:after,.skills .sk .pin{display:none}.skills .sk .used{grid-column:1}}
 /* parcours : chronologie en signal */
-.tl{border-left:0;margin-left:0;transition:clip-path 1.8s cubic-bezier(.4,0,.2,1)}
-.tl.pre{clip-path:inset(-12px -12px 100% -12px)}
-.tl.pre.in{clip-path:inset(-12px -12px -12px -12px)}
+.tl{border-left:0;margin-left:0}
 .tl li{border-left:2px solid var(--accent);padding:10px 0 30px 24px;margin-left:0}
 .tl li:nth-child(even){margin-left:16px}
 .tl li:before{content:"";position:absolute;left:0;top:0;width:16px;height:2px;background:var(--accent);border:0;border-radius:0}
@@ -207,7 +205,7 @@ footer em{font-style:normal;font-weight:600;color:var(--ink)}
 .tl li:first-child:before{display:none}
 .tl li:after{content:"";position:absolute;left:-6px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
 .tl li:last-child{padding-bottom:6px}
-@media (prefers-reduced-motion:reduce){.tl,.tl.pre{clip-path:none;transition:none}}
+@media (prefers-reduced-motion:reduce){}
 
 /* animations embarquées */
 .fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;color:var(--fx-line)}
@@ -397,13 +395,6 @@ function sendMail(e){
   // --- broches de compétences (tactile) ---
   [].slice.call(document.querySelectorAll('.skills .sk')).forEach(function(s){
     s.addEventListener('click',function(){ s.classList.toggle('open'); });
-  });
-  // --- chronologie en signal ---
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  [].slice.call(document.querySelectorAll('.tl')).forEach(function(t){
-    if(reduce||!('IntersectionObserver' in window)) return;
-    t.classList.add('pre');
-    new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ t.classList.add('in'); o.disconnect(); } },{threshold:.15}).observe(t);
   });
 })();
 
